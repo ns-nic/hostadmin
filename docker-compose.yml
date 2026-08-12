@@ -1,0 +1,30 @@
+services:
+   dns-server:
+      container_name: dns-server
+      hostname: hostadmin
+      image: docker.io/technitium/dns-server:latest
+      # network_mode: "host"
+      ports:
+        - "5380:5380/tcp"
+        - "53443:53443/tcp"
+        - "853:853/udp"
+        - "853:853/tcp"
+        - "443:443/udp"
+        - "443:443/tcp"
+        - "80:80/tcp"
+        - "8053:8053/tcp"
+        - "67:67/udp"
+      environment:
+        - DNS_SERVER_DOMAIN=hostadmin
+        - DNS_SERVER_LOG_FOLDER_PATH=/var/log/technitium/dns
+      volumes:
+        - config:/etc/dns
+        - logs:/var/log/technitium/dns
+      restart: unless-stopped
+      sysctls:
+        - net.ipv4.ip_local_port_range=1024 65535
+
+volumes:
+   config:
+   logs:
+
