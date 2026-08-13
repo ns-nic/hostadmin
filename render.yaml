@@ -1,0 +1,26 @@
+# Exported from Render on 2026-08-13T05:27:07Z
+version: "1"
+projects:
+- name: Homelab
+  environments:
+  - name: Production
+    services:
+    - type: web
+      name: hostadmin
+      runtime: docker
+      repo: https://github.com/ns-nic/hostadmin
+      plan: free
+      envVars:
+      - key: DNS_SERVER_LOG_FOLDER_PATH
+        sync: false
+      - key: DNS_SERVER_DOMAIN
+        sync: false
+      region: virginia
+      dockerContext: .
+      dockerfilePath: ./Dockerfile
+      registryCredential:
+        fromRegistryCreds:
+          name: Github
+      autoDeployTrigger: commit
+      rootDir: .
+
