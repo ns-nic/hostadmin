@@ -1,4 +1,3 @@
-FROM mcr.microsoft.com/dotnet/aspnet:10.0
 FROM alpine:3.23 AS builder
 
 WORKDIR /
@@ -31,8 +30,8 @@ RUN addgroup -S dns-server \
 WORKDIR /opt/technitium/dns
 COPY --link --from=builder /opt/technitium/DnsServer/DnsServerApp/bin/Release/publish /opt/technitium/dns
 
-RUN mkdir -p /etc/dns /var/lib/technitium \
-    && chown dns-server:dns-server /etc/dns /var/lib/technitium
+RUN mkdir -p /etc/dns /var/log/technitium \
+    && chown dns-server:dns-server /etc/dns /var/log/technitium
 
 VOLUME ["/etc/dns", "/var/lib/technitium"]
 
